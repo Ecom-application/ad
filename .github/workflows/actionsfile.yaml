@@ -20,19 +20,19 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      # Step 3: Set up Docker Buildx (for advanced build features)
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+       # Extract metadata (tags, labels) for Docker
+      - name: Extract metadata (tags, labels)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ secrets.DOCKER_USERNAME }}/ad # Replace with your image name
 
-      # Step 4: Build the image and push it to Docker Hub
-      - name: Build and Push
+
+      # Build and push the image
+      - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
           context: .
-          # Use the Dockerfile in the current directory
-          file: ./Dockerfile 
           push: true
-          # Tags the image with 'latest' and the specific commit SHA
-          tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/ad:latest
-           
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

@@ -34,5 +34,5 @@ jobs:
           push: true
           # Tags the image with 'latest' and the specific commit SHA
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/product-catalog:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/ad:latest
            
